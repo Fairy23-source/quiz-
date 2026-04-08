@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Test</h2>
+  <div id="quiz"></div>
+  <button onclick="submitTest()" class="btn pulse">Submit</button>
+</div>
+
+<script>
+let testName = localStorage.getItem("currentTest");
+let data = JSON.parse(localStorage.getItem(testName));
+let quizDiv = document.getElementById("quiz");
+
+data.questions.forEach((q, index) => {
+  let parts = q.split("|");
+
+  let html = `
+    <div class="question">
+      <p>${index+1}. ${parts[0]}</p>
+      ${["A","B","C","D"].map((opt,i)=>`
+        <label>
+          <input type="radio" name="q${index}" value="${opt}">
+          ${parts[i+1]}
+        </label><br>
+      `).join("")}
+    </div>
+  `;
+
+  quizDiv.innerHTML += html;
+});
+
+
+ function submitTest(){
+  let score = 0;
+
+  data.questions.forEach((q, index)=>{
+    let correct = q.split("|")[5].trim().toUpperCase();
+
+    let selected = document.querySelector(`input[name=q${index}]:checked`);
+
+    if(selected && selected.value.trim().toUpperCase() === correct){
+      score++;
+    }
+  });
+
+  let total = data.questions.length;
+  let percentage = ((score / total) * 100).toFixed(2);
+
+  localStorage.setItem("score", score);
+  localStorage.setItem("total", total);
+  localStorage.setItem("percentage", percentage);
+
+  window.location.href = "result.html";
+}
+</script>
+
+</body>
+</html>

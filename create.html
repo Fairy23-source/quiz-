@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Create Question Bank</h2>
+
+  <input type="text" id="bankName" placeholder="Question Bank Name">
+  <input type="password" id="password" placeholder="Password">
+
+  <textarea id="questions" placeholder="Enter questions (Format: Q|A|B|C|D|CorrectOption)" rows="10"></textarea>
+
+  <button onclick="saveTest()" class="btn pulse">Save Test</button>
+</div>
+
+<script>
+function saveTest(){
+  let name = document.getElementById("bankName").value;
+  let pass = document.getElementById("password").value;
+  let qText = document.getElementById("questions").value;
+
+  let questions = qText.split("\n");
+
+  if(questions.length > 50){
+    alert("Max 50 questions allowed!");
+    return;
+  }
+
+  let testData = {
+    password: pass,
+    questions: questions
+  };
+
+  localStorage.setItem(name, JSON.stringify(testData));
+  alert("Test Saved!");
+}
+</script>
+
+</body>
+</html>
